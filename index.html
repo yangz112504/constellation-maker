@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Constellation Maker</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/addons/p5.sound.min.js"></script>
+    <script src="sketch.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="instruction-overlay">
+      <div class="instruction-box">
+        <button id="instruction-close" aria-label="Close instructions">X</button>
+        <h2>Controls</h2>
+        <ul>
+          <li><strong>C</strong> — Clear stars</li>
+          <li><strong>S</strong> — Save image</li>
+          <li><strong>U</strong> — Undo</li>
+          <li><strong>R</strong> — Redo</li>
+        </ul>
+        <p class="instruction-note">
+          Click anywhere to create stars and hear the melody.
+        </p>
+      </div>
+    </div>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const overlay = document.getElementById('instruction-overlay');
+        const box = document.querySelector('.instruction-box');
+        const closeBtn = document.getElementById('instruction-close');
+
+        const hideOverlay = () => {
+          if (overlay.classList.contains('hidden')) return;
+          overlay.classList.add('hidden');
+          if (window.overlayState) {
+            window.overlayState.instructionsVisible = false;
+          }
+        };
+        overlay.addEventListener('click', (event) => {
+          event.stopPropagation(); // Prevent event bubbling
+          hideOverlay(); // 
+        });
+        closeBtn.addEventListener('click', (event) => {
+          event.stopPropagation(); // Prevent event bubbling
+          hideOverlay();
+        });
+        box.addEventListener('click', (event) => event.stopPropagation());
+      });
+    </script>
+  </body>
+</html>
